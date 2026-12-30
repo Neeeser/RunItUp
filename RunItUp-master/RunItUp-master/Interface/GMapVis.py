@@ -1,3 +1,4 @@
+import os
 import googlemaps
 from googlemaps import geocoding
 from Interface import PopulateData
@@ -85,7 +86,7 @@ class SearchBar:
 
     def updateSearch(self):
         text = self.search_widget.get()
-        res = geocoding.geocode(googlemaps.Client("YOUR_GOOGLE_MAPS_API_KEY"), address=text)
+        res = geocoding.geocode(googlemaps.Client(os.environ["GOOGLE_MAPS_API_KEY"]), address=text)
         if len(res) == 0:
             self.search_widget.insert(0, "Not a valid address")
         else:

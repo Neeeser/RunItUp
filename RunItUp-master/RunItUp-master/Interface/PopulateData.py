@@ -1,4 +1,5 @@
 # Going to hold all the locally stored data in this current Runtime
+import os
 from googlemaps import distance_matrix
 from googlemaps import Client
 from BackEnd import retrieve_info
@@ -7,7 +8,7 @@ from BackEnd import APIdata
 import geopy.distance
 
 def withInRadiusOld(location1 : tuple, location2: tuple, radius: int) -> bool:
-    gmaps = Client(key="YOUR_GOOGLE_MAPS_API_KEY")
+    gmaps = Client(key=os.environ["GOOGLE_MAPS_API_KEY"])
     distance = distance_matrix.distance_matrix(origins = location1, destinations = location2, client=gmaps, units='imperial')
     if distance['rows'][0]['elements'][0]['status'] != "ZERO_RESULTS":
 

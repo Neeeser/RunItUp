@@ -1,4 +1,5 @@
 ####################################### IMPORTS
+import os
 import time
 import firebase_admin
 from firebase_admin import credentials
@@ -13,7 +14,7 @@ from Interface import Locations
 from BackEnd import set_info
 
 
-gmaps = googlemaps.Client(key="YOUR_GOOGLE_MAPS_API_KEY")
+gmaps = googlemaps.Client(key=os.environ["GOOGLE_MAPS_API_KEY"])
 
 
 sportsTypes = ["basketball", "soccer", "tennis", "volleyball"]

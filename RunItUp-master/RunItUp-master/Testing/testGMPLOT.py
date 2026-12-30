@@ -1,3 +1,4 @@
+import os
 import gmaps
 from Interface import PopulateData
 import tkinter
@@ -6,7 +7,7 @@ from tkintermapview import TkinterMapView
 from BackEnd.retrieve_info import *
 
 def testGPLOT():
-    gmaps.configure(api_key="YOUR_GOOGLE_MAPS_API_KEY")
+    gmaps.configure(api_key=os.environ["GOOGLE_MAPS_API_KEY"])
     populate = PopulateData.PopulateGmap((37.220090, -80.422660), 50)
 
     populate.getAllLocationsNearUser()

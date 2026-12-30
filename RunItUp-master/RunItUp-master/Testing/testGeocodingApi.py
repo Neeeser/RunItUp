@@ -1,10 +1,11 @@
+import os
 import googlemaps
 import json
 from datetime import datetime
 
 
-gmaps = googlemaps.Client(key="YOUR_GOOGLE_MAPS_API_KEY")
-key = "YOUR_GOOGLE_MAPS_API_KEY"
+gmaps = googlemaps.Client(key=os.environ["GOOGLE_MAPS_API_KEY"])
+key = os.environ["GOOGLE_MAPS_API_KEY"]
 geocodeAPII = geocodeAPIData(key)
 print(geocodeAPII.geocode('1600 Amphitheatre Parkway, Mountain View, CA'))
 # Geocoding an address
